@@ -3568,7 +3568,7 @@
           }, {
             "key" : "groupScope",
             "value" : "",
-            "description" : "Compact list and export only. When true, lists the requirements of every company of the holding group where the caller is a member, each row carrying its `company`. Fails with 403 `HOLDING_GROUP_SCOPE_REQUIRES_HOLDING_MANAGER` when the caller is not a Holding Manager of this company, and with 400 `HOLDING_GROUP_SCOPE_UNAVAILABLE` when the group lists are not enabled for it; it never falls back to this company's list. Ignored by the non-compact list.",
+            "description" : "Compact list and export only. When true, lists the requirements of every company of the holding group where the caller may read requirements (their own membership, a Read Global Admin's portfolio, a Global Admin's global permissions), each row carrying its `company`. Fails with 403 `HOLDING_GROUP_SCOPE_REQUIRES_HOLDING_MANAGER` when the caller is not a Holding Manager of this company by the same rule, and with 400 `HOLDING_GROUP_SCOPE_UNAVAILABLE` when the group lists are not enabled for it; it never falls back to this company's list. Ignored by the non-compact list.",
             "disabled" : true
           }, {
             "key" : "companyIds",
@@ -4564,7 +4564,7 @@
           }, {
             "key" : "groupScope",
             "value" : "",
-            "description" : "When true, lists the contracts of every company of this holding parent's group where the caller is a member with a contract read permission, each row's `client` being its company. 403 when the caller is not a Holding Manager of this company; 400 when the holding group lists are not available for it.",
+            "description" : "When true, lists the contracts of every company of this holding parent's group where the caller may read contracts (their own membership, a Read Global Admin's portfolio, a Global Admin's global permissions), each row's `client` being its company. 403 when the caller is not a Holding Manager of this company by the same rule; 400 when the holding group lists are not available for it.",
             "disabled" : true
           }, {
             "key" : "companyIds",
