@@ -8890,8 +8890,9 @@ paths:
         description: "With showSubcontracts=true, groups the rows by main contract:\
           \ the page holds only main contracts, sorted and paginated as such, each\
           \ with its chain in subcontracts and its size in subcontractCount. A main\
-          \ contract is returned when any row of its tree passes the filters. Ignored\
-          \ without showSubcontracts=true, when groupScope spans more than one company,\
+          \ contract is returned when any row of its tree passes the filters. With\
+          \ groupScope=true each main contract keeps its company in client and its\
+          \ chain shows what the caller may see in that company. Ignored without showSubcontracts=true\
           \ and while the contracts-client-table-v2 flag is off."
         required: false
         schema:
