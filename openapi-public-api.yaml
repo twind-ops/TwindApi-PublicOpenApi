@@ -19070,6 +19070,13 @@ components:
         unacknowledgedRejectedCount:
           type: integer
           format: int32
+        resourcesSummary:
+          $ref: "#/components/schemas/ResourceApprovalCounts"
+          description: "Distinct resources of this contract alone, assigned or requested,\
+            \ as the contract panel's `resources.contract` counts them. Unlike `resources`\
+            \ + `pendingValidationCount`, an assigned resource with a pending change\
+            \ counts once. Only on a single-company client-side listing, for active\
+            \ contracts; absent elsewhere."
         hasSubcontracts:
           type: boolean
         allowSubcontract:
@@ -19226,6 +19233,52 @@ components:
       required:
       - content
       - page
+    ResourceApprovalCounts:
+      type: object
+      properties:
+        employees:
+          $ref: "#/components/schemas/ResourceTypeApprovalCounts"
+        vehicles:
+          $ref: "#/components/schemas/ResourceTypeApprovalCounts"
+        equipment:
+          $ref: "#/components/schemas/ResourceTypeApprovalCounts"
+        products:
+          $ref: "#/components/schemas/ResourceTypeApprovalCounts"
+      required:
+      - employees
+      - equipment
+      - products
+      - vehicles
+    ResourceTypeApprovalCounts:
+      type: object
+      properties:
+        total:
+          type: integer
+          format: int32
+        approved:
+          type: integer
+          format: int32
+        pending:
+          type: integer
+          format: int32
+        inMandatoryRiskConflict:
+          type: integer
+          format: int32
+          description: "Employees assigned to an activity whose mandatory risks are\
+            \ not all covered by its own employees, the activities flagged by `hasUnresolvedMandatoryRiskConflicts`.\
+            \ Every employee of such an activity counts, since coverage is judged\
+            \ per activity. Always 0 for vehicles, equipment and products."
+        withIssues:
+          type: integer
+          format: int32
+          description: "Resources pending approval, in a mandatory-risk conflict,\
+            \ or both, each counted once."
+      required:
+      - approved
+      - inMandatoryRiskConflict
+      - pending
+      - total
+      - withIssues
     SiteInfoAndActivities:
       type: object
       properties:
