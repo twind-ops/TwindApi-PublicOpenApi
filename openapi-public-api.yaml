@@ -289,6 +289,21 @@ paths:
         schema:
           type: boolean
           default: false
+      - name: forCommunication
+        in: query
+        description: "When true, each contractor carries `selectable`: whether the\
+          \ caller may address it in a communication. A Contract Manager who is not\
+          \ also Client Admin may only address the contractors and main contractors\
+          \ of the contracts they manage and of every subcontract below them, at any\
+          \ depth, counting only contracts that are not expired; a contractor whose\
+          \ only link is a pending draft is not selectable for them. Anyone else may\
+          \ address every contractor. Roles are read from the caller's own memberships:\
+          \ a role granted only through a portfolio scope is not considered. Omit\
+          \ it and `selectable` is left out."
+        required: false
+        schema:
+          type: boolean
+          default: false
       - name: page
         in: query
         description: Zero-based page index (0..N)
@@ -8898,6 +8913,28 @@ paths:
         schema:
           type: boolean
           default: false
+      - name: groupBy
+        in: query
+        description: "With `groupKey`, narrows the rows to one group of `GET …/with-contractors/groups`.\
+          \ `CONTRACTOR` lists every contract the contractor holds, at any level,\
+          \ flat (400 with `includeTree=true`). `SUBSIDIARY` lists the contracts of\
+          \ that company of the holding group, as `companyIds=[groupKey]` does (400\
+          \ without `groupScope=true`)."
+        required: false
+        schema:
+          type: string
+          enum:
+          - CONTRACTOR
+          - SUBSIDIARY
+      - name: groupKey
+        in: query
+        description: "The group's `key` under `groupBy`: the contractor company id\
+          \ for `CONTRACTOR`, the company id for `SUBSIDIARY`. 400 unless sent together\
+          \ with `groupBy`."
+        required: false
+        schema:
+          type: string
+          format: uuid
       - name: page
         in: query
         description: Zero-based page index (0..N)
@@ -19314,6 +19351,8 @@ components:
           type: string
         taxId:
           type: string
+        selectable:
+          type: boolean
       required:
       - id
       - name

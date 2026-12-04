@@ -134,6 +134,11 @@
             "description" : "Also offer contractors whose only link to the client is a pending contract draft. Opt-in: omit it and only contract holders are returned. Ignored with `contractId` or `siteId`, which a draft cannot match. A draft never expires, so it also satisfies `activeContractsOnly`. Has no effect while contract drafts are not enabled for the caller.",
             "disabled" : true
           }, {
+            "key" : "forCommunication",
+            "value" : "",
+            "description" : "When true, each contractor carries `selectable`: whether the caller may address it in a communication. A Contract Manager who is not also Client Admin may only address the contractors and main contractors of the contracts they manage and of every subcontract below them, at any depth, counting only contracts that are not expired; a contractor whose only link is a pending draft is not selectable for them. Anyone else may address every contractor. Roles are read from the caller's own memberships: a role granted only through a portfolio scope is not considered. Omit it and `selectable` is left out.",
+            "disabled" : true
+          }, {
             "key" : "page",
             "value" : "",
             "description" : "Zero-based page index (0..N)",
@@ -4575,6 +4580,16 @@
             "key" : "includeTree",
             "value" : "",
             "description" : "With showSubcontracts=true, groups the rows by main contract: the page holds only main contracts, sorted and paginated as such, each with its chain in subcontracts and its size in subcontractCount. A main contract is returned when any row of its tree passes the filters. With groupScope=true each main contract keeps its company in client and its chain shows what the caller may see in that company. Ignored without showSubcontracts=true and while the contracts-client-table-v2 flag is off.",
+            "disabled" : true
+          }, {
+            "key" : "groupBy",
+            "value" : "",
+            "description" : "With `groupKey`, narrows the rows to one group of `GET …/with-contractors/groups`. `CONTRACTOR` lists every contract the contractor holds, at any level, flat (400 with `includeTree=true`). `SUBSIDIARY` lists the contracts of that company of the holding group, as `companyIds=[groupKey]` does (400 without `groupScope=true`).",
+            "disabled" : true
+          }, {
+            "key" : "groupKey",
+            "value" : "",
+            "description" : "The group's `key` under `groupBy`: the contractor company id for `CONTRACTOR`, the company id for `SUBSIDIARY`. 400 unless sent together with `groupBy`.",
             "disabled" : true
           }, {
             "key" : "page",
