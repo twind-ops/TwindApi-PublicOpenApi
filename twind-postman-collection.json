@@ -134,11 +134,6 @@
             "description" : "Also offer contractors whose only link to the client is a pending contract draft. Opt-in: omit it and only contract holders are returned. Ignored with `contractId` or `siteId`, which a draft cannot match. A draft never expires, so it also satisfies `activeContractsOnly`. Has no effect while contract drafts are not enabled for the caller.",
             "disabled" : true
           }, {
-            "key" : "forCommunication",
-            "value" : "",
-            "description" : "When true, each contractor carries `selectable`: whether the caller may address it in a communication. A Contract Manager who is not also Client Admin may only address the contractors and main contractors of the contracts they manage and of every subcontract below them, at any depth, counting only contracts that are not expired; a contractor whose only link is a pending draft is not selectable for them. Anyone else may address every contractor. Roles are read from the caller's own memberships: a role granted only through a portfolio scope is not considered. Omit it and `selectable` is left out.",
-            "disabled" : true
-          }, {
             "key" : "page",
             "value" : "",
             "description" : "Zero-based page index (0..N)",
