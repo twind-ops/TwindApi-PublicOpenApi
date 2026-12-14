@@ -8501,9 +8501,12 @@ paths:
       tags:
       - Contracts
       summary: Update contract
-      description: Partially updates a contract. When sites or activities are provided
-        they represent the full desired state; the server diffs against the current
-        state and applies adds/removes. Sites are immutable for subcontracts.
+      description: "Partially updates a contract. When sites or activities are provided\
+        \ they represent the full desired state; the server diffs against the current\
+        \ state and applies adds/removes. On a subcontract, an added site must be\
+        \ one of the parent contract's sites and keeps the parent's scope; a removed\
+        \ site follows the same confirmation and child-subcontract rules as removing\
+        \ a single site."
       operationId: updateContract
       parameters:
       - name: companyId
@@ -8959,8 +8962,13 @@ paths:
       tags:
       - Subcontracts
       summary: Create subcontract
-      description: Direct subcontract creation. Fails if the parent contract requires
-        authorisation. Returns one child-contract ID per contractorId in the body.
+      description: "Direct subcontract creation under any contract of the chain, with\
+        \ one or more sites. The path company is the caller: the client of the chain,\
+        \ or a contractor that is a party to the parent. A contractor caller fails\
+        \ when the parent contract requires authorisation; the client never needs\
+        \ it. A parent that does not exist and one the caller is not a party to both\
+        \ answer the same 404. Returns one child-contract ID per contractorId in the\
+        \ body."
       operationId: createSubcontract
       parameters:
       - name: contractorId
@@ -11846,10 +11854,10 @@ components:
         heightMm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -11882,10 +11890,10 @@ components:
           format: double
         noPhotoText:
           type: string
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -11908,10 +11916,10 @@ components:
         sizeMm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -11956,10 +11964,10 @@ components:
           - BOLD
           - ITALIC
           - UNDERLINE
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -12010,10 +12018,10 @@ components:
           - UNDERLINE
         centered:
           type: boolean
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -13512,8 +13520,9 @@ components:
           type: array
           description: "Full desired set of sites with their activities. When provided,\
             \ the server diffs and applies adds/removes for both sites and per-site\
-            \ activities. Sites are immutable for subcontracts. Each site entry must\
-            \ include its own non-empty activity list."
+            \ activities. On a subcontract, sites may only be added from the parent\
+            \ contract's sites, and their scope cannot be edited. Each site entry\
+            \ must include its own non-empty activity list."
           items:
             $ref: "#/components/schemas/ContractSiteDtoV2"
         removeAssignedResourcesConfirmed:

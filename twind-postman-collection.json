@@ -4364,7 +4364,7 @@
             "description" : "Contract or subcontract ID to update"
           } ]
         },
-        "description" : "Partially updates a contract. When sites or activities are provided they represent the full desired state; the server diffs against the current state and applies adds/removes. Sites are immutable for subcontracts.",
+        "description" : "Partially updates a contract. When sites or activities are provided they represent the full desired state; the server diffs against the current state and applies adds/removes. On a subcontract, an added site must be one of the parent contract's sites and keeps the parent's scope; a removed site follows the same confirmation and child-subcontract rules as removing a single site.",
         "body" : {
           "mode" : "raw",
           "raw" : "{}",
@@ -4628,7 +4628,7 @@
             "description" : ""
           } ]
         },
-        "description" : "Direct subcontract creation. Fails if the parent contract requires authorisation. Returns one child-contract ID per contractorId in the body.",
+        "description" : "Direct subcontract creation under any contract of the chain, with one or more sites. The path company is the caller: the client of the chain, or a contractor that is a party to the parent. A contractor caller fails when the parent contract requires authorisation; the client never needs it. A parent that does not exist and one the caller is not a party to both answer the same 404. Returns one child-contract ID per contractorId in the body.",
         "body" : {
           "mode" : "raw",
           "raw" : "{}",
