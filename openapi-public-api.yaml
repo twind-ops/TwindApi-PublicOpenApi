@@ -7510,6 +7510,43 @@ paths:
             - ACTIVE
             - INACTIVE
           uniqueItems: true
+      - name: contactStatuses
+        in: query
+        description: "Only honoured by the /all-contractors and /my-companies endpoints,\
+          \ and only for callers who can see the contacts in each row. Filters by\
+          \ the contacts the caller has recorded for each company. REGISTERED = at\
+          \ least one contact is not pending (the row's contacts[].pending is false);\
+          \ PENDING = at least one contact has not registered yet (the row's contacts[].pending);\
+          \ NONE = no contact. Several values match companies with any of them, so\
+          \ a company with one registered and one pending contact matches both REGISTERED\
+          \ and PENDING. Ignored when empty."
+        required: false
+        schema:
+          type: array
+          description: "Only honoured by the /all-contractors and /my-companies endpoints,\
+            \ and only for callers who can see the contacts in each row. Filters by\
+            \ the contacts the caller has recorded for each company. REGISTERED =\
+            \ at least one contact is not pending (the row's contacts[].pending is\
+            \ false); PENDING = at least one contact has not registered yet (the row's\
+            \ contacts[].pending); NONE = no contact. Several values match companies\
+            \ with any of them, so a company with one registered and one pending contact\
+            \ matches both REGISTERED and PENDING. Ignored when empty."
+          items:
+            type: string
+            description: "Only honoured by the /all-contractors and /my-companies\
+              \ endpoints, and only for callers who can see the contacts in each row.\
+              \ Filters by the contacts the caller has recorded for each company.\
+              \ REGISTERED = at least one contact is not pending (the row's contacts[].pending\
+              \ is false); PENDING = at least one contact has not registered yet (the\
+              \ row's contacts[].pending); NONE = no contact. Several values match\
+              \ companies with any of them, so a company with one registered and one\
+              \ pending contact matches both REGISTERED and PENDING. Ignored when\
+              \ empty."
+            enum:
+            - REGISTERED
+            - PENDING
+            - NONE
+          uniqueItems: true
       - name: page
         in: query
         description: Zero-based page index (0..N)
