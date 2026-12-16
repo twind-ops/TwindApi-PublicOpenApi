@@ -8907,7 +8907,11 @@ paths:
           \ so requesting DRAFT together with siteIds, activityIds, contractId or\
           \ any resource-assignment filter returns no drafts. An inactive contract\
           \ is returned whether or not it expired, so showExpired does not hide it.\
-          \ A deleted contract is never returned."
+          \ A deleted contract is never returned. PENDING is for subcontract requests\
+          \ still awaiting the client's approval and is read only with includeTree=true\
+          \ on the client listing, where a main contract is returned when its tree\
+          \ holds a matching request and its chain keeps those requests plus the ancestors\
+          \ connecting them; elsewhere it returns nothing."
         required: false
         schema:
           type: array
@@ -8916,6 +8920,7 @@ paths:
             enum:
             - DRAFT
             - ACTIVE
+            - PENDING
             - ARCHIVED
             - INACTIVE
             - EXPIRED
@@ -19332,9 +19337,11 @@ components:
             \ flag is on, has no engagement, so sites, engagements, resources, requirements\
             \ and the validation fields are all empty or null on it, and has an `id`\
             \ that is a `contract_draft` id, not a contract id. A PENDING entry has\
-            \ an `id` that is a `subcontract_request` id, not a contract id. INACTIVE\
-            \ (or ARCHIVED, its deprecated alias, when the listing was filtered by\
-            \ ARCHIVED) for a contract the client deactivated; only ever returned\
+            \ an `id` that is a `subcontract_request` id, not a contract id, and one\
+            \ engagement per site and activity of the request, each with a synthetic\
+            \ `id` derived from the request that is not a `contract_engagement` id.\
+            \ INACTIVE (or ARCHIVED, its deprecated alias, when the listing was filtered\
+            \ by ARCHIVED) for a contract the client deactivated; only ever returned\
             \ on a client-side listing fetched with statuses=INACTIVE or ARCHIVED,\
             \ and `inactive` is true on it. EXPIRED for a contract past its end date;\
             \ only ever returned on a client-side listing fetched with statuses=EXPIRED\
