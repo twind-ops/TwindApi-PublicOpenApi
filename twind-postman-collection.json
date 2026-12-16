@@ -3428,6 +3428,11 @@
             "description" : "When set, filters requirements by the client company partner brand (e.g. 'avanta').",
             "disabled" : true
           }, {
+            "key" : "groupedRows",
+            "value" : "",
+            "description" : "When true and the holding grouped rows are enabled for the holding (on a contractor's list, for a holding it works for), a holding master id in `requirementIds` or `activityIds` stands for all its copies (client side: with `groupScope=true` only). The rows are still one per company; they are never grouped.",
+            "disabled" : true
+          }, {
             "key" : "page",
             "value" : "",
             "description" : "Zero-based page index (0..N)",
@@ -3931,12 +3936,12 @@
           }, {
             "key" : "includeInactive",
             "value" : "",
-            "description" : "Only honoured by the /my-companies endpoint. Deprecated, replaced by statuses=ACTIVE&statuses=INACTIVE. When true, also returns companies with no live contract with the caller: their contracts are all inactive, or they are related only by an open invitation or a draft; each row's 'active' flag tells them apart. Without a relationship, a company the caller invited is returned, as inactive, even when it has no live contract.",
+            "description" : "Only honoured by the /my-companies endpoint. Deprecated, replaced by statuses=ACTIVE&statuses=INACTIVE. When true, also returns the inactive companies: their contracts with the caller are all inactive, or they are related only by a draft or by an invitation the migration created; each row's 'active' flag tells them apart. Without a relationship, every company with an open invitation from the caller is returned whatever its contracts, including the ones the migration invited.",
             "disabled" : true
           }, {
             "key" : "statuses",
             "value" : "",
-            "description" : "Only honoured by /my-companies. Filters by relationship status; supersedes includeInactive. ACTIVE = live contract (or external ownership); INACTIVE = no live contract (deactivated contract, open invitation, or draft). At least one value expected. Honoured only together with a relationship; ignored otherwise. Ignored when filterById or filterByIds is set.",
+            "description" : "Only honoured by /my-companies. Filters by relationship status; supersedes includeInactive. ACTIVE = live contract, or no contract and an open invitation a user of the caller sent, or external ownership; INACTIVE = contracts all deactivated, or only a draft or an invitation the migration created. At least one value expected. Honoured only together with a relationship; ignored otherwise. Ignored when filterById or filterByIds is set.",
             "disabled" : true
           }, {
             "key" : "contactStatuses",
@@ -4575,6 +4580,11 @@
             "key" : "companyIds",
             "value" : "",
             "description" : "With `groupScope=true`, restricts the group list to these companies of the group. Ids outside the caller's group scope match nothing. 400 without `groupScope=true`.",
+            "disabled" : true
+          }, {
+            "key" : "groupedRows",
+            "value" : "",
+            "description" : "With `groupScope=true` and the holding grouped rows enabled for this company, a holding master activity id in `activityIds` stands for every copy of the activity in the group. The rows are not grouped. Otherwise it has no effect.",
             "disabled" : true
           }, {
             "key" : "includeTree",
