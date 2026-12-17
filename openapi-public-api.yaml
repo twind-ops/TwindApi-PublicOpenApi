@@ -5508,6 +5508,7 @@ paths:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
       - name: selected
         in: query
         description: "Pre-selected requirement IDs to ensure inclusion in the result\
@@ -11291,6 +11292,7 @@ components:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
         templateFile:
           type: string
           description: Object storage key for a template file; blank clears the template
@@ -12948,6 +12950,7 @@ components:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
         templateFile:
           type: string
         critical:
@@ -16769,6 +16772,7 @@ components:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
         requirementType:
           type: string
           description: "What the contractor does to meet the requirement, derived\
@@ -16961,6 +16965,7 @@ components:
             - TRAINING
             - ACCIDENT_REPORT
             - DYNAMIC_TEMPLATE
+            - ENVELOPE_TEMPLATE
           requirementType:
             type: string
             description: "What the contractor does to meet the requirement, derived\
@@ -17136,6 +17141,7 @@ components:
             - TRAINING
             - ACCIDENT_REPORT
             - DYNAMIC_TEMPLATE
+            - ENVELOPE_TEMPLATE
           requirementType:
             type: string
             description: "What the contractor does to meet the requirement, derived\
@@ -17740,6 +17746,7 @@ components:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
         isCritical:
           type: boolean
         enableDoesNotApply:
@@ -18443,6 +18450,7 @@ components:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
         critical:
           type: boolean
           description: Whether the requirement is marked critical for compliance.
@@ -20110,6 +20118,7 @@ components:
           - TRAINING
           - ACCIDENT_REPORT
           - DYNAMIC_TEMPLATE
+          - ENVELOPE_TEMPLATE
         signatureRequired:
           type: boolean
         isAgreement:
