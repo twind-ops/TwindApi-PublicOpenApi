@@ -6388,6 +6388,19 @@ paths:
             type: string
             format: uuid
             description: Filter by one or more activity ids.
+      - name: managerIds
+        in: query
+        description: "Filter by contract manager user ids; only instances whose contract\
+          \ has a manager in this set, main or additional, are included."
+        required: false
+        schema:
+          type: array
+          description: "Filter by contract manager user ids; only instances whose\
+            \ contract has a manager in this set, main or additional, are included."
+          items:
+            type: string
+            description: "Filter by contract manager user ids; only instances whose\
+              \ contract has a manager in this set, main or additional, are included."
       - name: status
         in: query
         description: "Include only instances whose last or last reviewed evidence\
@@ -11924,10 +11937,10 @@ components:
         heightMm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -11960,10 +11973,10 @@ components:
           format: double
         noPhotoText:
           type: string
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -11986,10 +11999,10 @@ components:
         sizeMm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -12034,10 +12047,10 @@ components:
           - BOLD
           - ITALIC
           - UNDERLINE
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -12088,10 +12101,10 @@ components:
           - UNDERLINE
         centered:
           type: boolean
-        xmm:
+        ymm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
       required:
@@ -19341,19 +19354,18 @@ components:
             \ engagement was known, with no contract row yet; PENDING for a subcontract\
             \ invitation still awaiting client approval (see pendingApproval); ACTIVE\
             \ for a real, coordinated contract. A DRAFT entry is only ever returned\
-            \ on a client-side listing fetched while the `contract-save-as-draft`\
-            \ flag is on, has no engagement, so sites, engagements, resources, requirements\
-            \ and the validation fields are all empty or null on it, and has an `id`\
-            \ that is a `contract_draft` id, not a contract id. A PENDING entry has\
-            \ an `id` that is a `subcontract_request` id, not a contract id, and one\
-            \ engagement per site and activity of the request, each with a synthetic\
-            \ `id` derived from the request that is not a `contract_engagement` id.\
-            \ INACTIVE (or ARCHIVED, its deprecated alias, when the listing was filtered\
-            \ by ARCHIVED) for a contract the client deactivated; only ever returned\
-            \ on a client-side listing fetched with statuses=INACTIVE or ARCHIVED,\
-            \ and `inactive` is true on it. EXPIRED for a contract past its end date;\
-            \ only ever returned on a client-side listing fetched with statuses=EXPIRED\
-            \ (through showExpired alone it reads ACTIVE)."
+            \ on a client-side listing, has no engagement, so sites, engagements,\
+            \ resources, requirements and the validation fields are all empty or null\
+            \ on it, and has an `id` that is a `contract_draft` id, not a contract\
+            \ id. A PENDING entry has an `id` that is a `subcontract_request` id,\
+            \ not a contract id, and one engagement per site and activity of the request,\
+            \ each with a synthetic `id` derived from the request that is not a `contract_engagement`\
+            \ id. INACTIVE (or ARCHIVED, its deprecated alias, when the listing was\
+            \ filtered by ARCHIVED) for a contract the client deactivated; only ever\
+            \ returned on a client-side listing fetched with statuses=INACTIVE or\
+            \ ARCHIVED, and `inactive` is true on it. EXPIRED for a contract past\
+            \ its end date; only ever returned on a client-side listing fetched with\
+            \ statuses=EXPIRED (through showExpired alone it reads ACTIVE)."
           enum:
           - DRAFT
           - ACTIVE
