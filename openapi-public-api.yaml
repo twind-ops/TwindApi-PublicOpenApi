@@ -11937,10 +11937,10 @@ components:
         heightMm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
       required:
@@ -11973,10 +11973,10 @@ components:
           format: double
         noPhotoText:
           type: string
-        ymm:
+        xmm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
       required:
@@ -11999,10 +11999,10 @@ components:
         sizeMm:
           type: number
           format: double
-        ymm:
+        xmm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
       required:
@@ -12047,10 +12047,10 @@ components:
           - BOLD
           - ITALIC
           - UNDERLINE
-        ymm:
+        xmm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
       required:
@@ -12101,10 +12101,10 @@ components:
           - UNDERLINE
         centered:
           type: boolean
-        ymm:
+        xmm:
           type: number
           format: double
-        xmm:
+        ymm:
           type: number
           format: double
       required:
@@ -18059,6 +18059,39 @@ components:
       - id
       - name
       - type
+    ErasedFile:
+      type: object
+      properties:
+        reason:
+          type: string
+          description: Why the file was erased.
+        erasedBy:
+          type: string
+          description: "Who erased the file, as shown to every viewer."
+        erasedAt:
+          type: string
+          format: date-time
+      required:
+      - erasedAt
+      - erasedBy
+      - reason
+    FileEntry:
+      type: object
+      properties:
+        name:
+          type: string
+          description: "The file's name, without the suffix storage adds."
+        url:
+          type: string
+          description: The file's link for this viewer; absent once it is erased.
+        redaction:
+          $ref: "#/components/schemas/FileRedaction"
+          description: "How the file is shown, for an RNT or ITA report."
+        erased:
+          $ref: "#/components/schemas/ErasedFile"
+          description: Set when the file was erased.
+      required:
+      - name
     InstanceAudit:
       type: object
       properties:
@@ -18070,7 +18103,7 @@ components:
             \ key shaped like EvidenceRedaction: for an RNT or ITA report, how each\
             \ of those files is shown, one entry per file in the same order. Absent\
             \ or null when the files are served as today, or this viewer gets the\
-            \ original."
+            \ original. event.files is deprecated: use fileEntries."
         createdBy:
           $ref: "#/components/schemas/IdAndName"
         createdAt:
@@ -18091,11 +18124,20 @@ components:
           description: "For a holding-shared requirement, the name of the holding\
             \ on a verdict row the holding propagated: a copy of another company's\
             \ action, or a row of another group company. Absent otherwise."
+        fileEntries:
+          type: array
+          description: "One entry per file of the entry's submission, in its order,\
+            \ with the file's link, its redaction, whether it was erased and whether\
+            \ this viewer may erase it. Empty for an entry without files and for a\
+            \ row of another company."
+          items:
+            $ref: "#/components/schemas/FileEntry"
       required:
       - canDownloadOriginals
       - createdAt
       - event
       - eventName
+      - fileEntries
     JsonNode:
       type: object
       properties:
