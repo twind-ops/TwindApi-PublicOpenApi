@@ -10927,13 +10927,15 @@ paths:
                   description: Document expiration date when applicable.
                 expressValidation:
                   type: boolean
-                  description: Request express validation when the client has document
-                    management enabled.
+                  description: Whether to request express validation when the client
+                    has document management enabled. Send false to submit without
+                    it.
                 requirementDoesNotApply:
                   type: boolean
                   description: "When true, marks the requirement as not applicable;\
                     \ comments are required in that case."
               required:
+              - expressValidation
               - filePaths
               - issueDate
               - requirementInstanceId
@@ -10956,14 +10958,27 @@ paths:
               schema:
                 type: object
                 properties:
-                  id:
-                    type: string
-                    format: uuid
+                  successfulEvidenceIds:
+                    type: array
+                    description: Ids of the evidences created by the submission.
+                    items:
+                      type: string
+                      format: uuid
+                  failedEvidenceIds:
+                    type: array
+                    description: "Always empty: when an evidence fails, the request\
+                      \ answers 400 instead."
+                    items:
+                      type: string
+                      format: uuid
                 required:
-                - id
-                title: IdValue
+                - failedEvidenceIds
+                - successfulEvidenceIds
+                title: EvidenceUpdateResult
               example:
-                id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                successfulEvidenceIds:
+                - 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                failedEvidenceIds: []
 components:
   schemas:
     ApproveSubcontractRequestDto:
