@@ -11709,9 +11709,10 @@ components:
             type: string
           description: "Optional key-value contract properties. Keys are `ContractPropertyKey`\
             \ values: `ORDER_CODE` (contract reference, requires the ERP Properties\
-            \ product), `NOTES` (optional multi-line, client-only operational note,\
-            \ max 4000 chars, never shown to contractors). Keys the client's products\
-            \ do not allow are silently dropped."
+            \ product), `DOCUFLOW_CONTRACT_TYPE` (contract type set by DocuFlow, max\
+            \ 64 chars, requires the DocuFlow product), `NOTES` (optional multi-line,\
+            \ client-only operational note, max 4000 chars, never shown to contractors).\
+            \ Keys the client's products do not allow are silently dropped."
         resourceClientValidations:
           type: array
           description: Optional per-resource-type client-validation settings (Approval
@@ -13118,6 +13119,11 @@ components:
             \ as the entry point of the trial feature-usage event."
           enum:
           - EXPIRY_MANAGEMENT
+        expirationDate:
+          type: string
+          format: date
+          description: Optional. Expiration date for the selected requirement instances
+            whose match has requiresExpirationDate. Ignored by the rest.
       required:
       - requirementInstanceIds
     CreateUploadEvidenceDto:
@@ -13637,6 +13643,8 @@ components:
             \ left unchanged. Send a key with an empty value to clear (delete) it.\
             \ Omit this field (null) to leave all properties unchanged. Keys are `ContractPropertyKey`\
             \ values: `ORDER_CODE` (requires the `ERP Properties` product — silently\
+            \ dropped when it is off), `DOCUFLOW_CONTRACT_TYPE` (contract type set\
+            \ by DocuFlow, max 64 chars, requires the DocuFlow product — silently\
             \ dropped when it is off) and `NOTES` (optional multi-line, client-only\
             \ note, max 4000 chars, never shown to contractors)."
       required:
@@ -17995,6 +18003,15 @@ components:
             \ one entry per file in the order of downloadUrls: redacted, being redacted,\
             \ or as uploaded with a notice. Null when the files are served as today,\
             \ or this viewer gets the original."
+        requiresExpirationDate:
+          type: boolean
+          description: "True when the requirement needs a specific expiration date\
+            \ and the source has none, so submitting to it needs expirationDate."
+        sourceDateOfIssue:
+          type: string
+          format: date
+          description: "Issue date of the source, set when requiresExpirationDate.\
+            \ The expiration date must not be before it."
       required:
       - client
       - contracts
@@ -18002,6 +18019,7 @@ components:
       - files
       - requirementInstance
       - requirementName
+      - requiresExpirationDate
     MatchFile:
       type: object
       properties:
