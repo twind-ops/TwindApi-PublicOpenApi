@@ -58,6 +58,7 @@ A key with this option shows the **All subsidiaries** label in the key list. It 
 - In each subsidiary the key can use the API products that subsidiary has. A subsidiary with no API product answers `403`.
 - The key follows the group: it gains access when a subsidiary joins the holding or activates an API product, and loses it when the subsidiary leaves.
 - All the requests of the key share one rate limit, whichever company they target.
+- Each subsidiary sees the key in its own API configuration page, with the **Managed by the holding** label. Only the holding can change or delete it.
 
 ### Example: cURL — GET the companies where the key operates
 
