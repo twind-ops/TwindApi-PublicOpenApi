@@ -12554,6 +12554,8 @@ components:
           type: string
         managedBySupport:
           type: boolean
+        holdingScope:
+          type: boolean
       required:
       - displayName
       - internalName
