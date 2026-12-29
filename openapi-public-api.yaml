@@ -19870,6 +19870,16 @@ components:
       - id
       - name
       - status
+    AccessControlContractManager:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+      required:
+      - email
+      - name
     BlockingContractor:
       type: object
       properties:
@@ -19939,6 +19949,20 @@ components:
       - contractId
       - contractName
       - status
+    ContractWithManagers:
+      type: object
+      properties:
+        contractId:
+          type: string
+          format: uuid
+        managers:
+          type: array
+          description: "The Contract Managers of the contract, the main one first."
+          items:
+            $ref: "#/components/schemas/AccessControlContractManager"
+      required:
+      - contractId
+      - managers
     EngagementAcceptability:
       type: object
       properties:
@@ -20675,6 +20699,20 @@ components:
       - risks
       - site
       - status
+    IdNameTaxId:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        taxId:
+          type: string
+      required:
+      - id
+      - name
+      - taxId
     Risk:
       type: object
       properties:
