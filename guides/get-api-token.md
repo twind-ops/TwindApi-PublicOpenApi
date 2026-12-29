@@ -41,6 +41,51 @@ From this page, you can:
 
 > **Security Tip:** Store your API keys securely. Never share them publicly or commit them to version control.
 
+## One Key for a Holding and Its Subsidiaries
+
+A holding can use one API key for the whole group instead of one key per subsidiary.
+
+> **Requirements:** the **Holding** product on the holding company, and the **Holding Manager** role in addition to **Public API Manager**.
+
+In the API configuration page of the holding, the key form has the option **Give this key access to all subsidiaries**:
+
+- A new key of a holding has the option selected by default. Clear it to keep the key in the holding only.
+- An existing key keeps the access it has. Edit the key and select the option to extend it to the subsidiaries.
+
+A key with this option shows the **All subsidiaries** label in the key list. It works as follows:
+
+- You call the same endpoints, with the ID of the company you want to operate in: `/v1/companies/{companyId}/...`.
+- In each subsidiary the key can use the API products that subsidiary has. A subsidiary with no API product answers `403`.
+- The key follows the group: it gains access when a subsidiary joins the holding or activates an API product, and loses it when the subsidiary leaves.
+- All the requests of the key share one rate limit, whichever company they target.
+- Each subsidiary sees the key in its own API configuration page, with the **Managed by the holding** label. Only the holding can change or delete it.
+
+### Example: cURL — GET the companies where the key operates
+
+```bash
+curl -X GET "https://app.twind.io/api/v1/users/me/companies" \
+  -H "X-Api-Key: $TWIND_API_KEY"
+```
+
+```json
+[
+  {
+    "companyId": "11111111-1111-4111-8111-111111111111",
+    "companyName": "Acme Group",
+    "isHoldingParent": true,
+    "parentId": null
+  },
+  {
+    "companyId": "22222222-2222-4222-8222-222222222222",
+    "companyName": "Acme Logistics",
+    "isHoldingSubsidiary": true,
+    "parentId": "11111111-1111-4111-8111-111111111111"
+  }
+]
+```
+
+The response lists the holding and each subsidiary where the key operates (other fields omitted here). Use each `companyId` as the `{companyId}` of your requests. See [Get current user's companies](#tag/user/GET/v1/users/me/companies) for the full response.
+
 ## Using Your API Key
 
 To authenticate your requests, include the API key in the `X-Api-Key` HTTP header:
